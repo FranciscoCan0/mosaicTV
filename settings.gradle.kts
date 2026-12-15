@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "SlateTV"
+rootProject.name = "mosaicTV"
 include(":app")

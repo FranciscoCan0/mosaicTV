@@ -19,9 +19,9 @@
         android:allowBackup="true"
         android:banner="@drawable/tv_banner"
         android:icon="@drawable/ic_launcher"
-        android:label="Slate TV"
+        android:label="mosaicTV"
         android:supportsRtl="true"
-        android:theme="@style/Theme.SlateTV">
+        android:theme="@style/Theme.MosaicTV">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -39,7 +39,7 @@
         <service
             android:name=".HomeRedirectService"
             android:exported="true"
-            android:label="Home screen redirect"
+            android:label="mosaicTV home redirect"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
             <intent-filter>
                 <action android:name="android.accessibilityservice.AccessibilityService" />

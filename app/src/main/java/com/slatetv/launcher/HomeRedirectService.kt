@@ -40,7 +40,7 @@ class HomeRedirectService : AccessibilityService() {
     }
 
     companion object {
-        // Process-local opt-out. Returning to Slate restores the usual Home behavior.
+        // Process-local opt-out. Returning to mosaicTV restores the usual Home behavior.
         var nativeHomeActive = false
         const val AMAZON_LAUNCHER = "com.amazon.tv.launcher"
         private const val AMAZON_HOME = "HomeActivity"

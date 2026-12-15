@@ -47,7 +47,7 @@ fun SettingsHome(onAppearance: () -> Unit, onInputs: () -> Unit, onLeave: () -> 
         SettingsNavigationCard("Inputs", "View TV inputs and connected controls", onInputs)
         if (android.os.Build.MANUFACTURER.equals("Amazon", ignoreCase = true)) {
             Spacer(Modifier.height(14.dp))
-            SettingsNavigationCard("Fire TV Home", "Open Amazon Home until you return to Slate TV", {
+            SettingsNavigationCard("Fire TV Home", "Open Amazon Home until you return to mosaicTV", {
                 if (openFireHome(context)) onLeave()
             })
         }
