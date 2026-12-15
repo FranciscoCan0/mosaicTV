@@ -6,6 +6,16 @@ A simple home screen for Fire TV and Android TV. Pick a two-row app grid or a mi
 
 **[Download mosaicTV.apk](https://github.com/guzmanJoseph/mosaicTV/releases/latest/download/mosaicTV.apk)** · [All releases](https://github.com/guzmanJoseph/mosaicTV/releases) · [Installation help](#installation-help)
 
+## Screenshots
+
+### Terminal
+
+![mosaicTV Terminal theme](docs/screenshots/terminal.png)
+
+### App Grid
+
+![mosaicTV App Grid](docs/screenshots/app-grid.png)
+
 **Works on** Android TV 8.0 or newer and Android-based Fire TV devices that support APK installation (API 26+). Apple TV, Roku and non-Android Fire TVs are unsupported.
 
 ## Install on Fire TV or Fire TV Stick
