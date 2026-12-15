@@ -1,35 +1,70 @@
 # mosaicTV
 
-mosaicTV is a Kotlin and Jetpack Compose home screen for Android TV and Fire TV. App Grid shows two rows of favorites. Terminal adds a keyboard-friendly list, a clock, network status and optional weather. Both layouts use the TV remote, keyboard or mouse.
+A simple home screen for Fire TV and Android TV. Pick a two-row app grid or a minimalist Terminal view, then use your remote to open your favorite streaming apps.
 
-The launcher looks up installed TV activities. Streaming apps, subscriptions and account credentials are separate. If ESPN is missing, the launcher can open its Google Play listing. Availability depends on the device and region.
+**[Download mosaicTV.apk](https://github.com/guzmanJoseph/mosaicTV/releases/latest/download/mosaicTV.apk)** · [All releases](https://github.com/guzmanJoseph/mosaicTV/releases) · [Installation help](#installation-help)
 
-## Install on your TV
+**Works on** Android TV 8.0 or newer and Android-based Fire TV devices that support APK installation (API 26+). Apple TV, Roku and non-Android Fire TVs are unsupported.
 
-Requires Android TV 8.0 or later, or an Android-based Fire TV with API 26 or later and support for installing APKs. This app cannot run on Apple TV, Roku or non-Android Fire TV devices.
+## Install on Fire TV or Fire TV Stick
 
-1. Open [Releases](https://github.com/guzmanJoseph/mosaicTV/releases). Under **Assets**, choose **mosaicTV.apk**. If the asset is absent, the installer has not been published yet. The source ZIP is for developers.
-2. On Fire TV, you can use Downloader from the device's app store. Once a release is available, enter this address in Downloader.
+You can do this with just your TV remote.
+
+1. On your Fire TV, search the Amazon Appstore for **Downloader by AFTVnews**. Install and open it.
+2. Select the address box in Downloader. Enter the link below and choose **Go**.
 
    ```text
    https://github.com/guzmanJoseph/mosaicTV/releases/latest/download/mosaicTV.apk
    ```
 
-3. If prompted, allow installation from the downloader you chose. On many Fire TV devices this is under **Settings → My Fire TV → Developer Options → Install unknown apps**. Menu names vary. If the device blocks installation, check device support.
-4. Open the downloaded APK and select **Install → Open**. Turn off the installation permission for the downloader afterward.
+<!-- Add the Downloader code above the URL when available. -->
 
-To update, install the newer signed APK over the existing app. Keep the same signing identity. The public package is `com.mosaictv.launcher`. Older Slate TV builds use a separate package and retain their own settings.
+3. If prompted, open **Settings** and allow **Downloader** to install apps. On many Fire TVs, you'll find this under **Settings → My Fire TV → Developer Options → Install unknown apps → Downloader**.
+4. Return to Downloader, open **mosaicTV.apk**, and choose **Install → Open**.
+5. After installation, turn off the installation permission you enabled for Downloader.
+
+## Install on Android TV or Google TV
+
+1. Open this page in a browser on your TV and select **[Download mosaicTV.apk](https://github.com/guzmanJoseph/mosaicTV/releases/latest/download/mosaicTV.apk)**. You can also use Downloader with the address above, or transfer the APK from your phone or computer.
+2. Open the APK. If prompted, allow the browser or file manager you used to install apps.
+3. Select **Install → Open**, then turn off that installation permission.
+
+## First steps
+
+- **Choose your layout.** Open **Settings → Appearance → Home Screen Theme**. Highlight **App Grid** or **Terminal** and press **OK** to save.
+- **Open an app.** Use the arrow buttons to move, **OK** to select, and **Back** to return. Streaming apps and subscriptions are separate.
+- **Update mosaicTV.** Download the latest APK from this page and install it over your existing release. Keep the app installed to retain your preferences.
 
 ### Make mosaicTV your home screen
 
-- **Android TV:** If your TV offers a Home app choice, press Home and choose mosaicTV, or look in Settings under Apps → Default apps → Home app. Choose the original launcher there to switch back.
-- **Fire TV:** Open mosaicTV from Your Apps. Where supported, enable **mosaicTV home redirect** in Accessibility settings to return to mosaicTV when Amazon Home opens. Disable any older home redirect first. Some Fire OS versions block this option. Installation alone does not replace Amazon Home. You can always launch mosaicTV manually.
+**Fire TV:** You can always open mosaicTV from **Your Apps**. If your device supports it, enable **mosaicTV home redirect** under **Accessibility**. This optional service detects when Amazon Home opens and brings mosaicTV forward. It does not read screen content. Disable any previous home redirect first. Turn the service off to restore normal Home behavior. Some Fire OS versions restrict this feature.
 
-## Build from source
+**Android TV:** If pressing Home offers a choice, select **mosaicTV**. Some devices also let you choose a launcher under **Settings → Apps → Default apps → Home app**. Select your original launcher there to switch back.
+
+## Installation help
+
+| Problem | What to do |
+| --- | --- |
+| I downloaded a ZIP file | Open [Releases](https://github.com/guzmanJoseph/mosaicTV/releases), expand **Assets**, and select **mosaicTV.apk**. The ZIP contains source code. |
+| The download link gives a 404 | Check [Releases](https://github.com/guzmanJoseph/mosaicTV/releases) for an APK. If it's missing, [report it here](https://github.com/guzmanJoseph/mosaicTV/issues). |
+| The TV blocks installation | Check the device requirements above and the installation permission for the app that opened the APK. Menu names vary by model. |
+| A tile says Unavailable | Install the corresponding streaming app from your TV's app store, then reopen mosaicTV. |
+| Home still opens the original launcher | Follow the optional home screen setup above. Some TVs only support opening mosaicTV as an app. |
+
+[Report a problem or suggest a feature](https://github.com/guzmanJoseph/mosaicTV/issues). Include your device model and software version. Leave out account details and private screenshots.
+
+## Privacy
+
+The public APK needs no mosaicTV account. It checks connectivity and looks up installed TV apps and their artwork. Weather is disabled in the public build. Developers can opt in with a local configuration, which sends the chosen coordinates to Open-Meteo.
+
+<details>
+<summary><strong>For developers — build, test and configure mosaicTV</strong></summary>
+
+### Build from source
 
 On GitHub, choose **Code → Download ZIP** and extract it, or clone the repository. Run the commands below from the project root. This source tree does not include a prebuilt APK.
 
-## Requirements
+### Requirements
 
 - Android Studio with a JDK 25 toolchain or an equivalent command-line setup
 - Android SDK Platform 37, Android SDK Build Tools and Platform Tools including ADB
@@ -38,7 +73,7 @@ On GitHub, choose **Code → Download ZIP** and extract it, or clone the reposit
 
 Set the SDK location in Android Studio or set `ANDROID_HOME`. Keep machine-specific paths in the ignored `local.properties` file. Use the included Gradle wrapper. On Windows, substitute `gradlew.bat` for `./gradlew`.
 
-## Build and check
+### Build and check
 
 ```sh
 chmod +x gradlew
@@ -49,7 +84,7 @@ chmod +x gradlew
 
 The debug APK is at `app/build/outputs/apk/debug/app-debug.apk`. Release output is under `app/build/outputs/apk/release/`. The project has no release signing credentials. Sign a release privately before distributing it.
 
-## Install a development build with ADB
+### Install a development build with ADB
 
 Enable developer options and debugging on a TV you control. Connect or pair ADB using the instructions for that device. For a Fire TV configured for network ADB on a trusted network, replace the placeholder and accept the prompt on the TV.
 
@@ -69,9 +104,9 @@ adb -s "$SERIAL" shell am start -n com.mosaictv.launcher/com.slatetv.launcher.Ma
 
 A debug build signed with a different key cannot update a public release. Use a separate test device or emulator. Disable network debugging after use. Opening the activity does not require changing your default launcher.
 
-Use **Settings → Appearance** to choose a theme or change motion and startup behavior. The D-pad moves focus and OK, Enter or Space activates it. Back returns to the previous screen.
+The public package is `com.mosaictv.launcher`. Older Slate TV builds use a separate package and retain their own settings.
 
-## Privacy and local configuration
+### Privacy and local configuration
 
 A fresh checkout runs without an account, API key, name or location. Weather stays off until a valid latitude and longitude are configured. To personalize a local debug build, create this file only if it does not already exist.
 
@@ -87,6 +122,8 @@ Edit the local copy and rebuild. All fields are optional. Use a nickname for `di
 When Terminal weather is enabled, the app sends the configured coordinates to Open-Meteo over HTTPS and displays the returned temperature and conditions. The greeting name stays local. The launcher checks network connectivity and uses Android's package manager to find TV apps and artwork.
 
 On Fire TV an optional accessibility service observes window changes to redirect Amazon Home to mosaicTV. It does not request window content. Review `HomeRedirectService.kt` and `home_redirect_service.xml` before enabling it in system accessibility settings. Disable it there to stop automatic redirection. The Fire TV Home command temporarily returns to Amazon Home. Input visibility depends on the hardware.
+
+</details>
 
 ## Third-party materials
 
