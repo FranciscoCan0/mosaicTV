@@ -2,7 +2,9 @@
 
 A simple home screen for Fire TV and Android TV. Pick a two-row app grid or a minimalist Terminal view, then use your remote to open your favorite streaming apps.
 
-**Fire TV Downloader code: `8743245`** · [Use the short link](http://aftv.news/8743245)\n\n**[Download mosaicTV.apk](https://github.com/guzmanJoseph/mosaicTV/releases/latest/download/mosaicTV.apk)** · [All releases](https://github.com/guzmanJoseph/mosaicTV/releases) · [Installation help](#installation-help)
+**Fire TV Downloader code: `8743245`** · [Use the short link](http://aftv.news/8743245)
+
+**[Download mosaicTV.apk](https://github.com/guzmanJoseph/mosaicTV/releases/latest/download/mosaicTV.apk)** · [All releases](https://github.com/guzmanJoseph/mosaicTV/releases) · [Installation help](#installation-help)
 
 **Works on** Android TV 8.0 or newer and Android-based Fire TV devices that support APK installation (API 26+). Apple TV, Roku and non-Android Fire TVs are unsupported.
 
@@ -14,8 +16,10 @@ You can do this with just your TV remote.
 2. Select the address box and enter Downloader code **8743245**, then choose **Go**. If you prefer, enter the direct link below.
 
    ```text
-   https://github.com/guzmanJoseph/mosaicTV/releases/latest/download/mosaicTV.apk
+   http://aftv.news/8743245
    ```
+
+   Direct APK link: https://github.com/guzmanJoseph/mosaicTV/releases/latest/download/mosaicTV.apk
 
 
 
