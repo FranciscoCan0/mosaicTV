@@ -2,7 +2,7 @@
 
 A simple home screen for Fire TV and Android TV. Pick a two-row app grid or a minimalist Terminal view, then use your remote to open your favorite streaming apps.
 
-**[Download mosaicTV.apk](https://github.com/guzmanJoseph/mosaicTV/releases/latest/download/mosaicTV.apk)** · [All releases](https://github.com/guzmanJoseph/mosaicTV/releases) · [Installation help](#installation-help)
+**Fire TV Downloader code: `8743245`** · [Use the short link](http://aftv.news/8743245)\n\n**[Download mosaicTV.apk](https://github.com/guzmanJoseph/mosaicTV/releases/latest/download/mosaicTV.apk)** · [All releases](https://github.com/guzmanJoseph/mosaicTV/releases) · [Installation help](#installation-help)
 
 **Works on** Android TV 8.0 or newer and Android-based Fire TV devices that support APK installation (API 26+). Apple TV, Roku and non-Android Fire TVs are unsupported.
 
@@ -11,13 +11,13 @@ A simple home screen for Fire TV and Android TV. Pick a two-row app grid or a mi
 You can do this with just your TV remote.
 
 1. On your Fire TV, search the Amazon Appstore for **Downloader by AFTVnews**. Install and open it.
-2. Select the address box in Downloader. Enter the link below and choose **Go**.
+2. Select the address box and enter Downloader code **8743245**, then choose **Go**. If you prefer, enter the direct link below.
 
    ```text
    https://github.com/guzmanJoseph/mosaicTV/releases/latest/download/mosaicTV.apk
    ```
 
-<!-- Add the Downloader code above the URL when available. -->
+
 
 3. If prompted, open **Settings** and allow **Downloader** to install apps. On many Fire TVs, you'll find this under **Settings → My Fire TV → Developer Options → Install unknown apps → Downloader**.
 4. Return to Downloader, open **mosaicTV.apk**, and choose **Install → Open**.
