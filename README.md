@@ -10,22 +10,24 @@ A simple home screen for Fire TV and Android TV. Pick a two-row app grid or a mi
 
 ## Install on Fire TV or Fire TV Stick
 
-You can do this with just your TV remote.
+You can install mosaicTV with just your Fire TV remote.
 
-1. On your Fire TV, search the Amazon Appstore for **Downloader by AFTVnews**. Install and open it.
-2. Select the address box and enter Downloader code **8743245**, then choose **Go**. If you prefer, enter the direct link below.
+1. Install **Downloader by AFTVnews** from the Amazon Appstore.
+2. Open Downloader, select its address box, enter **8743245**, and choose **Go**. This opens the mosaicTV APK download.
 
-   ```text
-   http://aftv.news/8743245
-   ```
+   Short link: [aftv.news/8743245](http://aftv.news/8743245)
 
-   Direct APK link: https://github.com/guzmanJoseph/mosaicTV/releases/latest/download/mosaicTV.apk
+   Direct link: [Download mosaicTV.apk](https://github.com/guzmanJoseph/mosaicTV/releases/latest/download/mosaicTV.apk)
 
+3. If Fire TV says installation is blocked or the **Install** button is unavailable, allow Downloader to install apps. On many devices go to **Settings → My Fire TV → Developer Options → Install unknown apps → Downloader** and turn Downloader on. If Developer Options is hidden, open **Settings → My Fire TV → About**, highlight your device name, and press **Select** seven times. Menu names can vary by Fire OS version.
+4. Return to Downloader, open **Downloads**, select `mosaicTV.apk`, then choose **Install → Open**.
+5. After installation, you can turn off **Install unknown apps → Downloader**. Turning off Developer Options after installation doesn't prevent the installed app from launching.
 
+### Opening mosaicTV and Fire TV startup
 
-3. If prompted, open **Settings** and allow **Downloader** to install apps. On many Fire TVs, you'll find this under **Settings → My Fire TV → Developer Options → Install unknown apps → Downloader**.
-4. Return to Downloader, open **mosaicTV.apk**, and choose **Install → Open**.
-5. After installation, turn off the installation permission you enabled for Downloader.
+Find mosaicTV under **Your Apps** and open it like any other app. Installing it does not replace Amazon Home or guarantee that mosaicTV opens automatically at startup.
+
+If your Fire TV supports it, you can enable mosaicTV's optional home redirect under **Settings → Accessibility → Installed Services**. Fire OS support varies. Slate TV is a separate older app. If its accessibility home redirect is enabled too, turn it off to avoid conflicts. To return to Amazon Home, disable mosaicTV's redirect in Accessibility settings.
 
 ## Install on Android TV or Google TV
 
