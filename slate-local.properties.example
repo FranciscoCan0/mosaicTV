@@ -1,0 +1,6 @@
+# Optional debug-only values. Leave blank to disable.
+# Never put credentials or a home address here.
+displayName=
+weatherLabel=
+latitude=
+longitude=
