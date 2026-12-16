@@ -66,6 +66,7 @@ class MainActivity : ComponentActivity() {
             var currentTime by remember { mutableStateOf(LocalDateTime.now()) }
             var activeTheme by remember { mutableStateOf(initialTheme) }
             var themeOptions by remember { mutableStateOf(initialOptions) }
+            var slotPackages by remember { mutableStateOf(HomeThemePreferences.loadSlots(this@MainActivity)) }
             var weather by remember { mutableStateOf<CurrentWeather?>(null) }
             var weatherMessage by remember { mutableStateOf("CHECKING WEATHER") }
             var refreshWeather by remember { mutableIntStateOf(0) }
@@ -109,7 +110,14 @@ class MainActivity : ComponentActivity() {
                     return@CompositionLocalProvider
                 }
                 SlateHomeScreen(
-                    favoriteApps = remember(installedApps) { installedApps?.let(HomeAppCatalog::createItems).orEmpty() },
+                    favoriteApps = remember(installedApps, slotPackages) {
+                        installedApps?.let { HomeAppCatalog.createItems(it, slotPackages) }.orEmpty()
+                    },
+                    installedApps = installedApps.orEmpty(),
+                    onSlotChanged = { index, packageName ->
+                        slotPackages = slotPackages.toMutableList().also { it[index] = packageName }
+                        HomeThemePreferences.saveSlot(this@MainActivity, index, packageName)
+                    },
                     currentTime = currentTime,
                     weather = weather,
                     weatherMessage = weatherMessage,

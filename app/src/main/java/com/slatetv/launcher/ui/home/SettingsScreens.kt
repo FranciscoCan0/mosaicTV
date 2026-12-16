@@ -1,5 +1,6 @@
 package com.slatetv.launcher.ui.home
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.verticalScroll
@@ -31,9 +32,11 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.slatetv.launcher.apps.HomeAppItem
+import com.slatetv.launcher.apps.LaunchableApp
 
 @Composable
-fun SettingsHome(onAppearance: () -> Unit, onInputs: () -> Unit, onLeave: () -> Unit) {
+fun SettingsHome(onAppearance: () -> Unit, onHomeApps: () -> Unit, onInputs: () -> Unit, onLeave: () -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val appearanceFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) { appearanceFocus.requestFocus() }
@@ -43,6 +46,8 @@ fun SettingsHome(onAppearance: () -> Unit, onInputs: () -> Unit, onLeave: () -> 
         Spacer(Modifier.height(26.dp))
         SettingsNavigationCard("Appearance", "Home screen theme and motion", onAppearance,
             modifier = Modifier.focusRequester(appearanceFocus))
+        Spacer(Modifier.height(14.dp))
+        SettingsNavigationCard("Home Apps", "Choose the apps in the eight home slots", onHomeApps)
         Spacer(Modifier.height(14.dp))
         SettingsNavigationCard("Inputs", "View TV inputs and connected controls", onInputs)
         if (android.os.Build.MANUFACTURER.equals("Amazon", ignoreCase = true)) {
@@ -82,6 +87,44 @@ fun AppearanceSettings(
         }
         ToggleSettingRow("Reduced motion", "Limit moving backgrounds and focus animations.", options.reducedMotion) {
             onOptions(options.copy(reducedMotion = it))
+        }
+    }
+}
+
+@Composable
+fun HomeAppsSettings(
+    slots: List<HomeAppItem>,
+    installedApps: List<LaunchableApp>,
+    onSlotChanged: (Int, String?) -> Unit,
+) {
+    var editing by remember { mutableStateOf<Int?>(null) }
+    val firstFocus = remember(editing) { FocusRequester() }
+    LaunchedEffect(editing, slots.isEmpty()) { if (slots.isNotEmpty()) firstFocus.requestFocus() }
+    BackHandler(enabled = editing != null) { editing = null }
+    Column(Modifier.fillMaxSize().background(Color(0xFF101114)).padding(horizontal = 72.dp, vertical = 38.dp).verticalScroll(rememberScrollState()).padding(6.dp)) {
+        val slot = editing
+        Text(if (slot == null) "Settings  /  Home Apps" else "Settings  /  Home Apps  /  Slot ${slot + 1}", color = Color(0xFFBFC1C7), fontSize = 15.sp)
+        Spacer(Modifier.height(15.dp))
+        Text(if (slot == null) "Home Apps" else "Choose an app", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.Bold)
+        Spacer(Modifier.height(22.dp))
+        if (slot == null) {
+            slots.forEachIndexed { index, item ->
+                SettingsNavigationCard("Slot ${index + 1}", item.label, { editing = index },
+                    modifier = if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
+                Spacer(Modifier.height(10.dp))
+            }
+        } else {
+            SettingsNavigationCard("Default", "Restore the original app for this slot", {
+                onSlotChanged(slot, null)
+                editing = null
+            }, modifier = Modifier.focusRequester(firstFocus))
+            installedApps.forEach { app ->
+                Spacer(Modifier.height(10.dp))
+                SettingsNavigationCard(app.label, app.packageName, {
+                    onSlotChanged(slot, app.packageName)
+                    editing = null
+                })
+            }
         }
     }
 }

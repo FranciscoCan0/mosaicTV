@@ -21,9 +21,14 @@ object HomeAppCatalog {
         "ESPN",
     )
 
-    fun createItems(installedApps: List<LaunchableApp>): List<HomeAppItem> =
-        preferredLabels.map { label ->
-            if (label == "ESPN") {
+    const val SLOT_COUNT = 8
+
+    /** [slotPackages] holds the user's chosen package per slot; only apps actually installed are used. */
+    fun createItems(installedApps: List<LaunchableApp>, slotPackages: List<String?> = emptyList()): List<HomeAppItem> =
+        preferredLabels.mapIndexed { index, label ->
+            val chosen = slotPackages.getOrNull(index)?.let { pkg -> installedApps.firstOrNull { it.packageName == pkg } }
+            if (chosen != null) HomeAppItem(chosen.label, chosen)
+            else if (label == "ESPN") {
                 val espn = installedApps.firstOrNull { it.packageName == ESPN_TV }
                     ?: installedApps.firstOrNull { it.packageName == ESPN_PLAY }
                 HomeAppItem(label, espn, offerInstall = espn == null)

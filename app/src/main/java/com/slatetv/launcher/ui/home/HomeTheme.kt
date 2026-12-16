@@ -1,6 +1,7 @@
 package com.slatetv.launcher.ui.home
 
 import android.content.Context
+import com.slatetv.launcher.apps.HomeAppCatalog
 
 enum class HomeTheme(val title: String, val description: String) {
     RetroTerminal("Terminal", "Monospace type and a mint-green selection."),
@@ -19,6 +20,7 @@ object HomeThemePreferences {
     private const val BOOT = "terminal_boot"
     private const val SHELF = "cinematic_shelf"
     private const val REDUCED_MOTION = "reduced_motion"
+    private const val SLOT = "home_slot_"
 
     internal fun resolveTheme(name: String?): HomeTheme =
         HomeTheme.entries.firstOrNull { it.name == name } ?: HomeTheme.AppGrid
@@ -42,6 +44,13 @@ object HomeThemePreferences {
             .putBoolean(SHELF, options.cinematicShelf)
             .putBoolean(REDUCED_MOTION, options.reducedMotion)
             .apply()
+    }
+
+    fun loadSlots(context: Context): List<String?> =
+        List(HomeAppCatalog.SLOT_COUNT) { preferences(context).getString("$SLOT$it", null) }
+
+    fun saveSlot(context: Context, index: Int, packageName: String?) {
+        preferences(context).edit().putString("$SLOT$index", packageName).apply()
     }
 
     private fun preferences(context: Context) =
